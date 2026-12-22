@@ -25,7 +25,7 @@ const education = [
 ];
 
 async function ProjectList() {
-  const res = await fetch("http://127.0.0.1:5000/api/projects", { cache: "no-store" });
+  const res = await fetch(`${process.env.API_URL}/api/projects`, { cache: "no-store" });
   const projects: Project[] = await res.json();
 
   return (
