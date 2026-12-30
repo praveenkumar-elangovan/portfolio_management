@@ -80,7 +80,7 @@ export default function Home() {
     <div className="pf-page">
       <header className="pf-header">
         <nav className="pf-nav">
-          <a href="#home" className="pf-logo">Praveenkumar<span>.</span></a>
+          <a href="#home" className="pf-logo">Praveenkumar E<span>.</span></a>
           <div className="pf-menu">
             <a href="#about" className="pf-link">About</a>
             <a href="#experience" className="pf-link">Experience</a>
