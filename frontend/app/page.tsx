@@ -24,9 +24,31 @@ const education = [
   { title: "Secondary School", place: "Govt Model Higher Secondary School, P. Ammapatti, Madurai", note: "85%" },
 ];
 
+async function getProjects(): Promise<Project[] | null> {
+  const url = `${process.env.API_URL}/api/projects`;
+
+  try {
+    const res = await fetch(url, { cache: "no-store" });
+    const type = res.headers.get("content-type");
+
+    if (!res.ok || !type?.includes("application/json")) {
+      console.error("API problem:", url, res.status);
+      return null;
+    }
+
+    return await res.json();
+  } catch (error) {
+    console.error("API problem:", url, error);
+    return null;
+  }
+}
+
 async function ProjectList() {
-  const res = await fetch(`${process.env.API_URL}/api/projects`, { cache: "no-store" });
-  const projects: Project[] = await res.json();
+  const projects = await getProjects();
+
+  if (!projects) {
+    return <p>Projects could not be loaded.</p>;
+  }
 
   return (
     <div className="pf-grid">
